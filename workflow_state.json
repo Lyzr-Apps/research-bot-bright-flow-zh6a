@@ -1,0 +1,56 @@
+{
+  "project": "ScholarFlow AI Research Assistant",
+  "pattern": "manager-subagent",
+  "agents": {
+    "manager": {
+      "agent_id": "69a19165beee285d4ecc5fc1",
+      "name": "Research Orchestrator",
+      "node_id": "manager_agent",
+      "provider": "openai",
+      "model": "gpt-4.1",
+      "type": "json",
+      "is_manager": true,
+      "managed_agents": [
+        "69a191440f8199e202768a68",
+        "69a19151538debb70c5879fb",
+        "69a19129f2417c8ef5b385a4"
+      ]
+    },
+    "sub_agents": [
+      {
+        "agent_id": "69a191440f8199e202768a68",
+        "name": "Paper Discovery Agent",
+        "node_id": "paper_discovery",
+        "provider": "openai",
+        "model": "gpt-4.1",
+        "type": "json",
+        "tools": ["ARXIV_SEARCH_PAPERS", "ARXIV_GET_PAPER_METADATA"]
+      },
+      {
+        "agent_id": "69a19151538debb70c5879fb",
+        "name": "Insight & Summary Agent",
+        "node_id": "insight_summary",
+        "provider": "anthropic",
+        "model": "claude-sonnet-4-5",
+        "type": "json",
+        "tools": []
+      },
+      {
+        "agent_id": "69a19129f2417c8ef5b385a4",
+        "name": "Citation & Strategy Agent",
+        "node_id": "citation_strategy",
+        "provider": "openai",
+        "model": "gpt-4.1",
+        "type": "json",
+        "tools": []
+      }
+    ]
+  },
+  "primary_agent_id": "69a19165beee285d4ecc5fc1",
+  "all_agent_ids": [
+    "69a19165beee285d4ecc5fc1",
+    "69a191440f8199e202768a68",
+    "69a19151538debb70c5879fb",
+    "69a19129f2417c8ef5b385a4"
+  ]
+}

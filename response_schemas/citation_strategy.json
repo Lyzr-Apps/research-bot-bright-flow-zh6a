@@ -1,0 +1,50 @@
+{
+  "agent_name": "Citation & Strategy Agent",
+  "agent_id": "69a19129f2417c8ef5b385a4",
+  "description": "Generates properly formatted citations (APA, MLA, Chicago) for all discovered papers; analyzes research coverage to identify gaps and recommends follow-up questions and research angles",
+  "agent_type": "json",
+  "accessor": "result.response.result",
+  "has_module_outputs": false,
+  "response_format": {
+    "type": "json_schema",
+    "json_schema": {
+      "name": "AgentResponse",
+      "strict": true,
+      "schema": {
+        "type": "object",
+        "properties": {
+          "citations": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "paperTitle": { "type": "string" },
+                "apa": { "type": "string" },
+                "mla": { "type": "string" },
+                "chicago": { "type": "string" }
+              },
+              "required": ["paperTitle", "apa", "mla", "chicago"],
+              "additionalProperties": false
+            }
+          },
+          "researchGaps": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "gap": { "type": "string" },
+                "explanation": { "type": "string" }
+              },
+              "required": ["gap", "explanation"],
+              "additionalProperties": false
+            }
+          },
+          "followUpQuestions": { "type": "array", "items": { "type": "string" } },
+          "coverageSummary": { "type": "string" }
+        },
+        "required": ["citations", "researchGaps", "followUpQuestions", "coverageSummary"],
+        "additionalProperties": false
+      }
+    }
+  }
+}

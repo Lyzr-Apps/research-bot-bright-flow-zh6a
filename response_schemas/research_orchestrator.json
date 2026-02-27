@@ -1,0 +1,82 @@
+{
+  "agent_name": "Research Orchestrator",
+  "agent_id": "69a19165beee285d4ecc5fc1",
+  "description": "Coordinates sub-agents by decomposing the assignment prompt into research sub-tasks, routing to specialized agents, and aggregating their outputs into a unified research package",
+  "agent_type": "json",
+  "accessor": "result.response.result",
+  "has_module_outputs": false,
+  "response_format": {
+    "type": "json_schema",
+    "json_schema": {
+      "name": "AgentResponse",
+      "strict": true,
+      "schema": {
+        "type": "object",
+        "properties": {
+          "papers": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "title": { "type": "string" },
+                "authors": { "type": "array", "items": { "type": "string" } },
+                "abstract": { "type": "string" },
+                "publicationDate": { "type": "string" },
+                "arxivUrl": { "type": "string" }
+              },
+              "required": ["title", "authors", "abstract", "publicationDate", "arxivUrl"],
+              "additionalProperties": false
+            }
+          },
+          "overallSynthesis": { "type": "string" },
+          "commonThemes": { "type": "array", "items": { "type": "string" } },
+          "paperInsights": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "paperTitle": { "type": "string" },
+                "summary": { "type": "string" },
+                "keyFindings": { "type": "array", "items": { "type": "string" } },
+                "methodology": { "type": "string" },
+                "significance": { "type": "string" }
+              },
+              "required": ["paperTitle", "summary", "keyFindings", "methodology", "significance"],
+              "additionalProperties": false
+            }
+          },
+          "citations": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "paperTitle": { "type": "string" },
+                "apa": { "type": "string" },
+                "mla": { "type": "string" },
+                "chicago": { "type": "string" }
+              },
+              "required": ["paperTitle", "apa", "mla", "chicago"],
+              "additionalProperties": false
+            }
+          },
+          "researchGaps": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "gap": { "type": "string" },
+                "explanation": { "type": "string" }
+              },
+              "required": ["gap", "explanation"],
+              "additionalProperties": false
+            }
+          },
+          "followUpQuestions": { "type": "array", "items": { "type": "string" } },
+          "coverageSummary": { "type": "string" }
+        },
+        "required": ["papers", "overallSynthesis", "commonThemes", "paperInsights", "citations", "researchGaps", "followUpQuestions", "coverageSummary"],
+        "additionalProperties": false
+      }
+    }
+  }
+}

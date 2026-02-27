@@ -1,0 +1,19 @@
+{
+  "nodes": [
+    {"id": "input_node", "type": "Input", "label": "Research Query", "nodeCategory": "input"},
+    {"id": "manager_agent", "type": "Agent", "label": "Research Orchestrator", "nodeCategory": "agent"},
+    {"id": "paper_discovery", "type": "Agent", "label": "Paper Discovery Agent", "nodeCategory": "agent"},
+    {"id": "insight_summary", "type": "Agent", "label": "Insight & Summary Agent", "nodeCategory": "agent"},
+    {"id": "citation_strategy", "type": "Agent", "label": "Citation & Strategy Agent", "nodeCategory": "agent"},
+    {"id": "output_node", "type": "Output", "label": "Research Package", "nodeCategory": "end"}
+  ],
+  "edges": [
+    {"source": "input_node", "target": "manager_agent"},
+    {"source": "manager_agent", "target": "paper_discovery"},
+    {"source": "manager_agent", "target": "insight_summary"},
+    {"source": "manager_agent", "target": "citation_strategy"},
+    {"source": "paper_discovery", "target": "output_node"},
+    {"source": "insight_summary", "target": "output_node"},
+    {"source": "citation_strategy", "target": "output_node"}
+  ]
+}

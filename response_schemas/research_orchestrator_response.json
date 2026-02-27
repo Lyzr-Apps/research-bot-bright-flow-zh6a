@@ -1,0 +1,100 @@
+{
+  "agent_name": "Research Orchestrator",
+  "agent_id": "69a19165beee285d4ecc5fc1",
+  "description": "Coordinates sub-agents by decomposing the assignment prompt into research sub-tasks, routing to specialized agents, and aggregating their outputs into a unified research package",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "papers": [
+      {
+        "title": "string",
+        "authors": [
+          "string"
+        ],
+        "abstract": "string",
+        "publicationDate": "string",
+        "arxivUrl": "string"
+      }
+    ],
+    "overallSynthesis": "string",
+    "commonThemes": [
+      "string"
+    ],
+    "paperInsights": [
+      {
+        "paperTitle": "string",
+        "summary": "string",
+        "keyFindings": [
+          "string"
+        ],
+        "methodology": "string",
+        "significance": "string"
+      }
+    ],
+    "citations": [
+      {
+        "paperTitle": "string",
+        "apa": "string",
+        "mla": "string",
+        "chicago": "string"
+      }
+    ],
+    "researchGaps": [
+      {
+        "gap": "string",
+        "explanation": "string"
+      }
+    ],
+    "followUpQuestions": [
+      "string"
+    ],
+    "coverageSummary": "string"
+  },
+  "example_response": {
+    "papers": [
+      {
+        "title": "sample string",
+        "authors": [
+          "sample string"
+        ],
+        "abstract": "sample string",
+        "publicationDate": "sample string",
+        "arxivUrl": "sample string"
+      }
+    ],
+    "overallSynthesis": "sample string",
+    "commonThemes": [
+      "sample string"
+    ],
+    "paperInsights": [
+      {
+        "paperTitle": "sample string",
+        "summary": "sample string",
+        "keyFindings": [
+          "sample string"
+        ],
+        "methodology": "sample string",
+        "significance": "sample string"
+      }
+    ],
+    "citations": [
+      {
+        "paperTitle": "sample string",
+        "apa": "sample string",
+        "mla": "sample string",
+        "chicago": "sample string"
+      }
+    ],
+    "researchGaps": [
+      {
+        "gap": "sample string",
+        "explanation": "sample string"
+      }
+    ],
+    "followUpQuestions": [
+      "sample string"
+    ],
+    "coverageSummary": "sample string"
+  }
+}

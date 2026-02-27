@@ -1,0 +1,39 @@
+{
+  "agent_name": "Insight & Summary Agent",
+  "agent_id": "69a19151538debb70c5879fb",
+  "description": "Processes discovered papers to extract key findings, methodologies, and core arguments; generates concise summaries for each paper and an overall synthesis",
+  "agent_type": "json",
+  "accessor": "result.response.result",
+  "has_module_outputs": false,
+  "response_format": {
+    "type": "json_schema",
+    "json_schema": {
+      "name": "AgentResponse",
+      "strict": true,
+      "schema": {
+        "type": "object",
+        "properties": {
+          "overallSynthesis": { "type": "string" },
+          "commonThemes": { "type": "array", "items": { "type": "string" } },
+          "paperInsights": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "paperTitle": { "type": "string" },
+                "summary": { "type": "string" },
+                "keyFindings": { "type": "array", "items": { "type": "string" } },
+                "methodology": { "type": "string" },
+                "significance": { "type": "string" }
+              },
+              "required": ["paperTitle", "summary", "keyFindings", "methodology", "significance"],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": ["overallSynthesis", "commonThemes", "paperInsights"],
+        "additionalProperties": false
+      }
+    }
+  }
+}

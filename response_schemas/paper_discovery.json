@@ -1,0 +1,40 @@
+{
+  "agent_name": "Paper Discovery Agent",
+  "agent_id": "69a191440f8199e202768a68",
+  "description": "Searches ArXiv for academic papers relevant to the user's assignment prompt, retrieves metadata, abstracts, and paper details",
+  "agent_type": "json",
+  "accessor": "result.response.result",
+  "has_module_outputs": false,
+  "response_format": {
+    "type": "json_schema",
+    "json_schema": {
+      "name": "AgentResponse",
+      "strict": true,
+      "schema": {
+        "type": "object",
+        "properties": {
+          "papers": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "title": { "type": "string" },
+                "authors": { "type": "array", "items": { "type": "string" } },
+                "abstract": { "type": "string" },
+                "publicationDate": { "type": "string" },
+                "arxivUrl": { "type": "string" },
+                "relevanceScore": { "type": "number" }
+              },
+              "required": ["title", "authors", "abstract", "publicationDate", "arxivUrl", "relevanceScore"],
+              "additionalProperties": false
+            }
+          },
+          "totalFound": { "type": "number" },
+          "searchTermsUsed": { "type": "array", "items": { "type": "string" } }
+        },
+        "required": ["papers", "totalFound", "searchTermsUsed"],
+        "additionalProperties": false
+      }
+    }
+  }
+}
